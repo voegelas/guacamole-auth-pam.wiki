@@ -1,4 +1,4 @@
-This document shows how to create Debian packages for Guacamole. The packages are based on Debian's packages for Guacamole 0.9.9. The client package is built from upstream's WAR file, though.
+This document shows how to create Debian packages for [Guacamole](https://guacamole.apache.org/). The packages are based on Debian's packages for Guacamole 0.9.9. The client package is built from upstream's WAR file, though.
 
 First, set up Linux Containers as described in https://linuxcontainers.org/lxd/getting-started-cli/.
 
