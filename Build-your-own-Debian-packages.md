@@ -10,10 +10,10 @@ Let's create and enter a container named "bionic-beaver" with Ubuntu 18.04.
 Add several packages, that are required by the build process, to the container.
 
     apt update
-    apt install build-essential debhelper dh-systemd pkg-config git unzip
-    apt install libavcodec-dev libavutil-dev libcairo-dev libcunit1-dev libfreerdp-dev
-    apt install libossp-uuid-dev libpango1.0-dev libpulse-dev libssh2-1-dev libssl-dev
-    apt install libswscale-dev libtelnet-dev libvncserver-dev libvorbis-dev libwebp-dev
+    apt install -y build-essential debhelper dh-systemd pkg-config git unzip
+    apt install -y libavcodec-dev libavutil-dev libcairo-dev libcunit1-dev libfreerdp-dev
+    apt install -y libossp-uuid-dev libpango1.0-dev libpulse-dev libssh2-1-dev libssl-dev
+    apt install -y libswscale-dev libtelnet-dev libvncserver-dev libvorbis-dev libwebp-dev
 
 Use the container's existing "ubuntu" user to build the Guacamole packages.
 
@@ -40,7 +40,7 @@ Ignore the messages about the missing PGP key.
 Let's test the created packages with a Telnet session in your web browser. First, install Guacamole in your container.
 
     cd ~ubuntu/debian-mystuff
-    apt install tomcat8 telnetd
+    apt install -y tomcat8 telnetd
     dpkg -i libguac12_*.deb guacd_*.deb libguac-client-telnet0_*.deb
     dpkg -i guacamole_*.deb
     dpkg -i guacamole-auth-pam_*.deb
