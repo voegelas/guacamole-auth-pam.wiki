@@ -35,6 +35,8 @@ Use the container's existing "ubuntu" user to build the Guacamole packages.
 
     exit
 
+Ignore the messages about the missing PGP key.
+
 Let's test the created packages with a Telnet session in your web browser. First, install Guacamole in your container.
 
     cd ~ubuntu/debian-mystuff
