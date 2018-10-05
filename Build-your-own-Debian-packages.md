@@ -47,15 +47,18 @@ Let's test the created packages with a Telnet session in your web browser. First
 
 Add the below settings to the file "/etc/guacamole/unix-user-mapping.xml".
 
-    <config name="Telnet Connection" protocol="telnet">
-        <param name="hostname" value="localhost" />
-        <param name="username" value="${GUAC_USERNAME}" />
-        <param name="password" value="${GUAC_PASSWORD}" />
-    </config>
+    <?xml version="1.0" encoding="UTF-8"?>
+    <unix-user-mapping serviceName="guacamole">
+        <config name="Telnet Connection" protocol="telnet">
+            <param name="hostname" value="localhost" />
+            <param name="username" value="${GUAC_USERNAME}" />
+            <param name="password" value="${GUAC_PASSWORD}" />
+        </config>
 
-    <user name="ubuntu">
-        <config-ref name="Telnet Connection" />
-    </user>
+        <user name="ubuntu">
+            <config-ref name="Telnet Connection" />
+        </user>
+    </unix-user-mapping>
 
 Set the "ubuntu" user's password to something that you can easily remember.
 
