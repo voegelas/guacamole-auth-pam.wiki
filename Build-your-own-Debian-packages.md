@@ -41,7 +41,9 @@ Let's test the created packages with a Telnet session in your web browser. First
 
     cd ~ubuntu/debian-mystuff
     apt install tomcat8 telnetd
-    dpkg -i libguac12_*.deb guacd_*.deb libguac-client-telnet0_*.deb guacamole_*.deb guacamole-auth-pam_*.deb
+    dpkg -i libguac12_*.deb guacd_*.deb libguac-client-telnet0_*.deb
+    dpkg -i guacamole_*.deb
+    dpkg -i guacamole-auth-pam_*.deb
 
 Add the below settings to the file "/etc/guacamole/unix-user-mapping.xml".
 
