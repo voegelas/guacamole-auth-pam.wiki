@@ -7,7 +7,7 @@ Let's create and enter a container named "bionic-beaver" with Ubuntu 18.04.
     lxc launch ubuntu:18.04 bionic-beaver
     lxc exec bionic-beaver -- /bin/bash
 
-Install several packages, that are required by the build process, in the container.
+Add several packages, that are required by the build process, to the container.
 
     apt update
     apt install build-essential debhelper dh-systemd pkg-config git unzip
