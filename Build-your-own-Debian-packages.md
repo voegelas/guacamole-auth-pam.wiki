@@ -35,7 +35,7 @@ Use the container's existing "ubuntu" user to build the Guacamole packages.
 
     exit
 
-Ignore messages about missing PGP keys.
+Ignore the messages about missing PGP keys.
 
 Let's test the created packages with a Telnet session in your web browser. First, install Guacamole in your container.
 
@@ -70,6 +70,8 @@ Add the "tomcat8" user to the "shadow" group. This is not required in production
     systemctl restart tomcat8.service
 
 Get your container's IP address by running "ip addr show" in the container or "lxc list bionic-beaver" from the outside. In this example, the IP address is 10.92.188.185. Point your browser to Guacamole at `http://10.92.188.185:8080/guacamole`. Log in with the user "ubuntu" and the password that you have set.
+
+Check the log files in the container's "/var/lib/tomcat8" directory if you cannot log in.
 
 You can stop and delete the container by running the below commands on your host system.
 
