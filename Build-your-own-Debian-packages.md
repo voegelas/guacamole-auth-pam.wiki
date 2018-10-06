@@ -1,4 +1,4 @@
-This document shows how to create Debian packages for [Guacamole](https://guacamole.apache.org/). The packages are based on Debian's packages for Guacamole 0.9.9. The client package is built from upstream's WAR file, though.
+This document shows how to create Debian packages for [Guacamole](https://guacamole.apache.org/). The packages are based on Debian's packages for Guacamole. The client package is built from upstream's WAR file, though.
 
 First, set up Linux Containers as described in https://linuxcontainers.org/lxd/getting-started-cli/.
 
@@ -7,7 +7,7 @@ Let's create and enter a container named "bionic-beaver" with Ubuntu 18.04.
     lxc launch ubuntu:18.04 bionic-beaver
     lxc exec bionic-beaver -- /bin/bash
 
-Add several packages, that are required by the build process, to the container.
+Install several packages in your new container.
 
     apt update
     apt install -y build-essential debhelper dh-systemd pkg-config git unzip
@@ -35,7 +35,7 @@ Use the container's existing "ubuntu" user to build the Guacamole packages.
 
     exit
 
-Ignore the messages about the missing PGP key.
+Ignore messages about missing PGP keys.
 
 Let's test the created packages with a Telnet session in your web browser. First, install Guacamole in your container.
 
