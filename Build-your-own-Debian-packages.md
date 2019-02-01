@@ -41,7 +41,7 @@ Let's test the created packages with a Telnet session in your web browser. First
 
     cd ~ubuntu/debian-mystuff
     apt install -y tomcat8 telnetd
-    dpkg -i libguac12_*.deb guacd_*.deb libguac-client-telnet0_*.deb
+    dpkg -i libguac16_*.deb guacd_*.deb libguac-client-telnet0_*.deb
     dpkg -i guacamole_*.deb
     dpkg -i guacamole-auth-pam_*.deb
 
