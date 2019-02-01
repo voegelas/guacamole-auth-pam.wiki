@@ -10,10 +10,11 @@ Let's create and enter a container named "bionic-beaver" with Ubuntu 18.04.
 Install several packages in your new container.
 
     apt update
-    apt install -y build-essential debhelper dh-systemd pkg-config git unzip
-    apt install -y libavcodec-dev libavutil-dev libcairo-dev libcunit1-dev libfreerdp-dev
-    apt install -y libossp-uuid-dev libpango1.0-dev libpulse-dev libssh2-1-dev libssl-dev
-    apt install -y libswscale-dev libtelnet-dev libvncserver-dev libvorbis-dev libwebp-dev
+    apt install -y \
+        build-essential debhelper dh-systemd pkg-config git unzip \
+        libavcodec-dev libavutil-dev libcairo-dev libcunit1-dev libfreerdp-dev \
+        libossp-uuid-dev libpango1.0-dev libpulse-dev libssh2-1-dev libssl-dev \
+        libswscale-dev libtelnet-dev libvncserver-dev libvorbis-dev libwebp-dev
 
 Use the container's existing "ubuntu" user to build the Guacamole packages.
 
