@@ -23,19 +23,17 @@ Use the container's existing "ubuntu" user to build the Guacamole packages.
 
     cd ~/debian-mystuff/guacamole-server
     debian/rules get-orig-source
-    dpkg-buildpackage -rfakeroot
+    dpkg-buildpackage -rfakeroot -uc -us
 
     cd ~/debian-mystuff/guacamole-client
     debian/rules get-orig-source
-    dpkg-buildpackage -rfakeroot
+    dpkg-buildpackage -rfakeroot -uc -us
 
     cd ~/debian-mystuff/guacamole-auth-pam
     debian/rules get-orig-source
-    dpkg-buildpackage -rfakeroot
+    dpkg-buildpackage -rfakeroot -uc -us
 
     exit
-
-Ignore the messages about missing PGP keys.
 
 Let's test the created packages with a Telnet session in your web browser. First, install Guacamole in your container.
 
