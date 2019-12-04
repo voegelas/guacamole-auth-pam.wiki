@@ -2,3 +2,4 @@
 
 ## HOWTOs
 * [[Build your own Debian packages]]
+* [[PAM with Kerberos]]
