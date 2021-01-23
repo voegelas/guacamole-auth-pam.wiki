@@ -13,10 +13,11 @@ Install several packages in your new container.
     apt update
     apt install -y \
      build-essential debhelper dh-systemd pkg-config git unzip \
-     libavcodec-dev libavutil-dev libcairo2-dev libcunit1-dev \
-     freerdp2-dev libossp-uuid-dev libpango1.0-dev libpulse-dev \
-     libssh2-1-dev libssl-dev libswscale-dev libtelnet-dev \
-     libvncserver-dev libvorbis-dev libwebp-dev
+     libavcodec-dev libavformat-dev libavutil-dev libcairo2-dev \
+     libcunit1-dev freerdp2-dev libossp-uuid-dev libpango1.0-dev \
+     libpulse-dev libssh2-1-dev libssl-dev libswscale-dev \
+     libtelnet-dev libvncserver-dev libvorbis-dev libwebp-dev \
+     libwebsockets-dev
 
 Use the container's existing "ubuntu" user to build the Guacamole packages.
 
