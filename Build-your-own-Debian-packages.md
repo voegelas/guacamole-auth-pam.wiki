@@ -2,18 +2,19 @@ This document shows how to create Debian packages for [Guacamole](https://guacam
 
 First, set up Linux Containers as described in https://linuxcontainers.org/lxd/getting-started-cli/.
 
-Let's create and enter a container named "bionic-beaver" with Ubuntu 18.04.
+Let's create and enter a container named "test-guacamole" with Ubuntu.
 
-    lxc launch ubuntu:18.04 bionic-beaver
-    lxc exec bionic-beaver -- /bin/bash
+    lxc launch ubuntu:20.04 test-guacamole
+    lxc exec test-guacamole -- /bin/bash
+    export LC_ALL=C
 
 Install several packages in your new container.
 
     apt update
     apt install -y \
      build-essential debhelper dh-systemd pkg-config git unzip \
-     libavcodec-dev libavutil-dev libcairo-dev libcunit1-dev \
-     libfreerdp-dev libossp-uuid-dev libpango1.0-dev libpulse-dev \
+     libavcodec-dev libavutil-dev libcairo2-dev libcunit1-dev \
+     freerdp2-dev libossp-uuid-dev libpango1.0-dev libpulse-dev \
      libssh2-1-dev libssl-dev libswscale-dev libtelnet-dev \
      libvncserver-dev libvorbis-dev libwebp-dev
 
@@ -75,5 +76,5 @@ Check the log files in the container's "/var/lib/tomcat8" directory if you canno
 
 You can stop and delete the container by running the below commands on your host system.
 
-    lxc stop bionic-beaver
-    lxc delete bionic-beaver
+    lxc stop test-guacamole
+    lxc delete test-guacamole
