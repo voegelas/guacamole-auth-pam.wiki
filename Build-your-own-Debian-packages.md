@@ -1,17 +1,17 @@
-This document shows how to create Debian packages for [Guacamole](https://guacamole.apache.org/). The packages are based on Debian's packages for Guacamole. The client package is built from upstream's WAR file, though.
+This document shows how to create Debian packages for [Apache Guacamole](https://guacamole.apache.org/). The packages are based on Debian's packages for Guacamole. The client package is built from upstream's WAR file, though.
 
-First, set up Linux Containers as described in https://linuxcontainers.org/lxd/getting-started-cli/.
+Let's create a virtual machine.
 
-Let's create and enter a container named "test-guacamole" with Ubuntu.
+    mkdir test-guacamole
+    cd test-guacamole
+    vagrant init generic/ubuntu2004
+    vagrant up
+    vagrant ssh
 
-    lxc launch ubuntu:20.04 test-guacamole
-    lxc exec test-guacamole -- /bin/bash
-    export LC_ALL=C
+Install the build dependencies.
 
-Install several packages in your new container.
-
-    apt update
-    apt install -y \
+    sudo apt update
+    sudo apt install -y \
      build-essential debhelper dh-systemd pkg-config git unzip \
      libavcodec-dev libavformat-dev libavutil-dev libcairo2-dev \
      libcunit1-dev freerdp2-dev libossp-uuid-dev libpango1.0-dev \
@@ -19,9 +19,7 @@ Install several packages in your new container.
      libtelnet-dev libvncserver-dev libvorbis-dev libwebp-dev \
      libwebsockets-dev
 
-Use the container's existing "ubuntu" user to build the Guacamole packages.
-
-    su - ubuntu
+Use the container's existing "vagrant" user to build the Guacamole packages.
 
     git clone https://github.com/voegelas/debian-mystuff
 
@@ -36,8 +34,6 @@ Use the container's existing "ubuntu" user to build the Guacamole packages.
     cd ~/debian-mystuff/guacamole-auth-pam
     debian/rules get-orig-source
     dpkg-buildpackage -rfakeroot -uc -us
-
-    exit
 
 Let's test the created packages with a Telnet session in your web browser. First, install Guacamole in your container.
 
